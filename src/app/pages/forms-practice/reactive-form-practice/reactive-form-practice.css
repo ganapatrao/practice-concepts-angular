@@ -1,0 +1,125 @@
+form {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.validation-control {
+  border: 2px solid #777;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.validation-control.ng-valid {
+  border-color: #198754;
+}
+
+.validation-control.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+fieldset label {
+  margin-right: 12px;
+}
+
+.horizontal-field,
+.form-control-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.horizontal-field {
+  flex-wrap: wrap;
+}
+
+.horizontal-field > label,
+.form-control-row > label {
+  flex: 1 1 30%;
+}
+
+.horizontal-field > input,
+.horizontal-field > select,
+.form-control-row > input {
+  box-sizing: border-box;
+  flex: 2 1 60%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+
+.horizontal-field > p {
+  flex-basis: 100%;
+}
+
+.experience-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.address-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.remove-address-button {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  color: #dc3545;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.remove-address-button:hover {
+  color: #fff;
+  background-color: #dc3545;
+}
+
+.horizontal-field > input:focus,
+.horizontal-field > select:focus,
+.form-control-row > input:focus {
+  border-color: #0d6efd;
+  outline: 2px solid rgb(13 110 253 / 20%);
+}
+
+p {
+  margin: 0;
+  color: #dc3545;
+}
+
+@media (max-width: 480px) {
+  .horizontal-field,
+  .form-control-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .horizontal-field > label,
+  .form-control-row > label,
+  .horizontal-field > input,
+  .horizontal-field > select,
+  .form-control-row > input {
+    width: 100%;
+  }
+}

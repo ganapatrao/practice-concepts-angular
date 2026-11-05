@@ -14,6 +14,7 @@ import { adminMatchGuard } from './core/guards/admin-match-guard';
 import { employeeResolver } from './core/resolvers/employee.resolver';
 import { TemplateDrivenFormPractice } from './pages/forms-practice/template-driven-form-practice/template-driven-form-practice';
 import { WhatIsDone } from './pages/what-is-done/what-is-done';
+import { ReactiveFormPractice } from './pages/forms-practice/reactive-form-practice/reactive-form-practice';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -33,6 +34,10 @@ export const routes: Routes = [
       {
         path: 'template-driven-form-practice',
         component: TemplateDrivenFormPractice,
+      },
+         {
+        path: 'reactive-form-practice',
+        component: ReactiveFormPractice,
       },
       { path: 'employees', component: EmployeesComponent },
       {

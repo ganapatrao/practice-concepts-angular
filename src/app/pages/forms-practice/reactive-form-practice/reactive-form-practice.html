@@ -1,0 +1,187 @@
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" novalidate>
+  <h2>Employee registration</h2>
+
+  <div class="form-field horizontal-field">
+    <label for="employeename">Employee Name:</label>
+    <input
+      id="employeename"
+      type="text"
+      class="validation-control"
+      formControlName="employeeName"
+    />
+    @if (
+      employeeForm.controls.employeeName.hasError('required') &&
+      employeeForm.controls.employeeName.touched
+    ) {
+      <p role="alert">Employee name is required.</p>
+    }
+    @if (
+      employeeForm.controls.employeeName.hasError('minlength') &&
+      employeeForm.controls.employeeName.touched
+    ) {
+      <p role="alert">Employee name must be at least 3 characters long.</p>
+    }
+  </div>
+
+  <div class="form-field horizontal-field">
+    <label for="employeeemail">Employee Email:</label>
+    <input
+      id="employeeemail"
+      type="email"
+      class="validation-control"
+      formControlName="employeeEmail"
+    />
+    @if (
+      employeeForm.controls.employeeEmail.hasError('required') &&
+      employeeForm.controls.employeeEmail.touched
+    ) {
+      <p role="alert">Employee email is required.</p>
+    }
+    @if (
+      employeeForm.controls.employeeEmail.hasError('email') &&
+      employeeForm.controls.employeeEmail.touched
+    ) {
+      <p role="alert">Enter a valid email.</p>
+    }
+  </div>
+
+  <div class="form-field horizontal-field">
+    <label for="department">Employee Department:</label>
+    <select id="department" class="validation-control" formControlName="department">
+      <option value="">Select Department</option>
+      @for (department of departments; track department) {
+        <option [value]="department">{{ department }}</option>
+      }
+    </select>
+    @if (
+      employeeForm.controls.department.hasError('required') &&
+      employeeForm.controls.department.touched
+    ) {
+      <p role="alert">Employee department is required.</p>
+    }
+  </div>
+
+  <fieldset class="form-field">
+    <legend>Gender</legend>
+    <label>
+      <input type="radio" value="female" formControlName="gender" />
+      Female
+    </label>
+    <label>
+      <input type="radio" value="male" formControlName="gender" />
+      Male
+    </label>
+    @if (
+      employeeForm.controls.gender.hasError('required') && employeeForm.controls.gender.touched
+    ) {
+      <p role="alert">Please select a gender.</p>
+    }
+  </fieldset>
+
+  <fieldset class="form-field" formArrayName="skills">
+    <legend>Skills</legend>
+    @for (skill of availableSkills; track skill; let i = $index) {
+      <label>
+        <input type="checkbox" [formControlName]="i" />
+        {{ skill }}
+      </label>
+    }
+  </fieldset>
+
+  <div class="form-field">
+    <label>
+      <input type="checkbox" formControlName="termsAndCondition" />
+      I accept the terms and conditions
+    </label>
+    @if (
+      employeeForm.controls.termsAndCondition.hasError('required') &&
+      employeeForm.controls.termsAndCondition.touched
+    ) {
+      <p role="alert">You must accept the terms and conditions.</p>
+    }
+  </div>
+
+  <fieldset class="form-field" formArrayName="workModes">
+    <legend>Preferred work mode</legend>
+    @for (mode of workModes; track mode; let i = $index) {
+      <label>
+        <input type="checkbox" [formControlName]="i" />
+        {{ mode }}
+      </label>
+    }
+    @if (
+      employeeForm.controls.workModes.hasError('required') &&
+      employeeForm.controls.workModes.touched
+    ) {
+      <p role="alert">Select at least one preferred work mode.</p>
+    }
+  </fieldset>
+
+  <fieldset class="form-field" formArrayName="experiences">
+    <legend>Previous experience</legend>
+    @for (experience of experiences.controls; track $index; let i = $index) {
+      <div class="experience-row" [formGroupName]="i">
+        <div class="form-control-row">
+          <label [for]="'companyName-' + i">Company name:</label>
+          <input
+            [id]="'companyName-' + i"
+            type="text"
+            formControlName="companyName"
+            placeholder="Company name"
+          />
+        </div>
+        <div class="form-control-row">
+          <label [for]="'yearsOfExperience-' + i">Years of experience:</label>
+          <input
+            [id]="'yearsOfExperience-' + i"
+            type="number"
+            min="0"
+            formControlName="yearsOfExperience"
+            placeholder="Years"
+          />
+        </div>
+      </div>
+    }
+    <button type="button" (click)="addExperience()">Add experience</button>
+  </fieldset>
+
+  <fieldset class="form-field" formArrayName="address">
+    <legend>Address</legend>
+    @for (address of addresses.controls; track address; let i = $index) {
+      <div class="address-row" [formGroupName]="i">
+        <div class="form-control-row">
+          <label [for]="'street-' + i">Street:</label>
+          <input type="text" [id]="'street-' + i" formControlName="street" placeholder="Street" />
+        </div>
+        <div class="form-control-row">
+          <label [for]="'city-' + i">City:</label>
+          <input type="text" [id]="'city-' + i" formControlName="city" placeholder="City" />
+        </div>
+        <div class="form-control-row">
+          <label [for]="'state-' + i">State:</label>
+          <input type="text" [id]="'state-' + i" formControlName="state" placeholder="State" />
+        </div>
+        <div class="form-control-row">
+          <label [for]="'zipCode-' + i">Zip Code:</label>
+          <input
+            type="text"
+            [id]="'zipCode-' + i"
+            formControlName="zipCode"
+            placeholder="Zip Code"
+          />
+        </div>
+        <button
+          class="remove-address-button"
+          type="button"
+          (click)="removeAddress(i)"
+          [attr.aria-label]="'Remove address ' + (i + 1)"
+        >
+          Remove address
+        </button>
+      </div>
+    }
+    <button type="button" (click)="addAddress()">Add address</button>
+  </fieldset>
+
+  <button type="submit">Submit</button>
+</form>

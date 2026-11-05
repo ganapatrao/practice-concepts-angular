@@ -26,6 +26,7 @@ export const authChildGuard: CanActivateChildFn = (route) => {
   if (
     role === 'template-practice' &&
     path !== 'template-driven-form-practice' &&
+    path !== 'reactive-form-practice' &&
     path !== 'what-is-done'
   ) {
     return router.createUrlTree(['/template-driven-form-practice']);
