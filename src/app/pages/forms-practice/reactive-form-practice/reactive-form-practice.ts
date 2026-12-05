@@ -57,6 +57,7 @@ export class ReactiveFormPractice {
       nonNullable: true,
       validators: [Validators.required],
     }),
+    
     skills: new FormArray(
       this.availableSkills.map(() => new FormControl(false, { nonNullable: true })),
     ),
@@ -135,21 +136,21 @@ export class ReactiveFormPractice {
 
     console.log('Form submitted with employee data:', employee);
 
-//which looks like
-//     {
-//   employeeName: 'Alex Smith',
-//   employeeEmail: 'alex@example.com',
-//   department: 'Angular',
-//   gender: 'female',
-//   selectedSkills: ['Angular', 'Node.js'],
-//   termsAndCondition: true,
-//   workModePreferred: ['WFH'],
-//   experiences: [
-//     { companyName: 'Acme', yearsOfExperience: 3 }
-//   ],
-//   addresses: [
-//     { street: '1 Main St', city: 'Toronto', state: 'Ontario', zipCode: 'A1B 2C3' }
-//   ]
-// }
+    //which looks like
+    //     {
+    //   employeeName: 'Alex Smith',
+    //   employeeEmail: 'alex@example.com',
+    //   department: 'Angular',
+    //   gender: 'female',
+    //   selectedSkills: ['Angular', 'Node.js'],
+    //   termsAndCondition: true,
+    //   workModePreferred: ['WFH'],
+    //   experiences: [
+    //     { companyName: 'Acme', yearsOfExperience: 3 }
+    //   ],
+    //   addresses: [
+    //     { street: '1 Main St', city: 'Toronto', state: 'Ontario', zipCode: 'A1B 2C3' }
+    //   ]
+    // }
   }
 }

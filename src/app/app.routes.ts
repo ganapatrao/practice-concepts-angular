@@ -15,6 +15,8 @@ import { employeeResolver } from './core/resolvers/employee.resolver';
 import { TemplateDrivenFormPractice } from './pages/forms-practice/template-driven-form-practice/template-driven-form-practice';
 import { WhatIsDone } from './pages/what-is-done/what-is-done';
 import { ReactiveFormPractice } from './pages/forms-practice/reactive-form-practice/reactive-form-practice';
+import { TemplatePractice2 } from './pages/forms-practice/template-practice2/template-practice2';
+import { ReactivePractice2 } from './pages/forms-practice/reactive-practice2/reactive-practice2';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -35,9 +37,17 @@ export const routes: Routes = [
         path: 'template-driven-form-practice',
         component: TemplateDrivenFormPractice,
       },
+       {
+        path: 'template-practice2',
+        component: TemplatePractice2,
+      },
          {
         path: 'reactive-form-practice',
         component: ReactiveFormPractice,
+      },
+      {
+        path: 'reactive-practice2',
+        component: ReactivePractice2,
       },
       { path: 'employees', component: EmployeesComponent },
       {
