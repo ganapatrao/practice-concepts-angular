@@ -45,6 +45,39 @@
   font-weight: 600;
 }
 
+.app-header nav .nav-menu {
+  position: relative;
+}
+
+.app-header nav .nav-menu summary {
+  padding: 9px 12px;
+  border-radius: 7px;
+  color: #4b5563;
+  cursor: pointer;
+  list-style: none;
+}
+
+.app-header nav .nav-menu summary:hover {
+  background: #f3f4f6;
+}
+
+.app-header nav .nav-menu-items {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+}
+
+.app-header nav .nav-menu-items a {
+  display: block;
+}
+
 .app-content {
   display: flex;
   flex: 1;

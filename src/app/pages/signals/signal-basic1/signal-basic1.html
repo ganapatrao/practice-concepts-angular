@@ -1,0 +1,14 @@
+<p>signal-basic1 works!</p>
+
+<div class="product-card">
+    <h2>{{productname}}</h2>
+    <p>Price: ${{productprice}}</p>
+    <p class="quantity">Quantity: {{quantity}}</p>
+   <button (click)="increasequantity()">Increase Quantity</button>
+   <button (click)="Decreasequantity()">Decrease Quantity</button>
+<h3>Total: ₹{{ productprice * quantity }}</h3>
+
+<h3>problem with total when we create total variable, so we create =ed a new method calculaeTotal() {{total}}</h3>
+<h3>with getter no need to to calculation in each inc and decrement: {{totalx}}</h3>
+
+</div>

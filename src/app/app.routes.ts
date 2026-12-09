@@ -17,6 +17,7 @@ import { WhatIsDone } from './pages/what-is-done/what-is-done';
 import { ReactiveFormPractice } from './pages/forms-practice/reactive-form-practice/reactive-form-practice';
 import { TemplatePractice2 } from './pages/forms-practice/template-practice2/template-practice2';
 import { ReactivePractice2 } from './pages/forms-practice/reactive-practice2/reactive-practice2';
+import { SignalBasic1 } from './pages/signals/signal-basic1/signal-basic1';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -48,6 +49,10 @@ export const routes: Routes = [
       {
         path: 'reactive-practice2',
         component: ReactivePractice2,
+      },
+      {
+        path: 'signals',
+        children: [{ path: 'signal-basic1', component: SignalBasic1 }],
       },
       { path: 'employees', component: EmployeesComponent },
       {
