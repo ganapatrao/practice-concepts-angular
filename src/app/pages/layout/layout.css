@@ -61,6 +61,12 @@
   background: #f3f4f6;
 }
 
+.app-header nav .nav-menu[open] summary,
+.app-header nav .nav-menu.menu-active summary {
+  background: #f3f4f6;
+  color: #4338ca;
+}
+
 .app-header nav .nav-menu-items {
   position: absolute;
   top: 100%;

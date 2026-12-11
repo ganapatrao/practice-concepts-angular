@@ -18,6 +18,7 @@ import { ReactiveFormPractice } from './pages/forms-practice/reactive-form-pract
 import { TemplatePractice2 } from './pages/forms-practice/template-practice2/template-practice2';
 import { ReactivePractice2 } from './pages/forms-practice/reactive-practice2/reactive-practice2';
 import { SignalBasic1 } from './pages/signals/signal-basic1/signal-basic1';
+import { Staff } from './pages/ngrx/staff/staff';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -34,6 +35,10 @@ export const routes: Routes = [
       { path: 'dashboard', component: AdminDashboard, canMatch: [adminMatchGuard] },
       { path: 'dashboard', component: DashboardComponet },
       { path: 'what-is-done', component: WhatIsDone },
+      {
+        path: 'ngrx',
+        children: [{ path: 'staff', component: Staff }],
+      },
       {
         path: 'template-driven-form-practice',
         component: TemplateDrivenFormPractice,

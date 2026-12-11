@@ -52,6 +52,18 @@
           <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
           <a routerLink="/employees" routerLinkActive="active">Employees</a>
           <a routerLink="/leave-request" routerLinkActive="active">Leave request</a>
+          <details class="nav-menu" routerLinkActive="menu-active">
+            <summary>NgRx</summary>
+            <div class="nav-menu-items">
+              <a
+                routerLink="/ngrx/staff"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+              >
+                Staff management
+              </a>
+            </div>
+          </details>
         }
       }
     </nav>
