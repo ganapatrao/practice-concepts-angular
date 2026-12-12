@@ -7,13 +7,16 @@ export const staffActions = createActionGroup({
   source: 'Staff',
   events: {
     // Pass the new staff record as the action payload.
-    'Set Staff': props<{ staff: staff }>(),
+    'Set Staff': props<{ staff: staff[] }>(),
+    'add Staff': props<{ staff: staff }>(),
+    'Update Department': props<{ id: number; department: string }>(),
 
     // No payload is needed for this action.
     'Clear Staff': emptyProps(),
 
     // Pass the amount to add to the current salary.
-    'Increase Salary1': props<{ amount: number }>(),
+    'Increase Salary1': props<{id :number, amount: number }>(),
+    'delete Staff': props<{id :number}>(),
   },
 });
 
